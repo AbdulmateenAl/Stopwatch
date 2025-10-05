@@ -1,4 +1,4 @@
-// Stopwatch functionality
+// This class will have all the functionalities of the stopwatch
 class Stopwatch {
     constructor() {
         this.seconds = 0;
@@ -10,7 +10,6 @@ class Stopwatch {
         this.lapTimes = [];
         this.lapCount = 0;
 
-        // DOM elements
         this.hoursElement = document.getElementById('hours');
         this.minutesElement = document.getElementById('minutes');
         this.secondsElement = document.getElementById('seconds');
@@ -21,17 +20,16 @@ class Stopwatch {
         this.lapBtn = document.getElementById('lapBtn');
         this.lapList = document.getElementById('lapList');
 
-        // Theme toggle
         this.themeToggle = document.getElementById('themeToggle');
         this.themeToggle.addEventListener('click', () => this.toggleTheme());
 
-        // Bind event listeners
+        // Event listeners for start, stop, reset, and lap buttons
         this.startBtn.addEventListener('click', () => this.start());
         this.stopBtn.addEventListener('click', () => this.stop());
         this.resetBtn.addEventListener('click', () => this.reset());
         this.lapBtn.addEventListener('click', () => this.recordLap());
 
-        // Initialize theme
+        // Theme is set to dark by default
         this.currentTheme = localStorage.getItem('stopwatchTheme') || 'dark';
         this.applyTheme(this.currentTheme);
 
@@ -44,9 +42,9 @@ class Stopwatch {
         this.isRunning = true;
         this.intervalId = setInterval(() => {
             this.tick();
-        }, 10); // Update every 10ms for smooth millisecond display
+        }, 10);
 
-        // Update button states
+        // Disable the start button and enable stop, reset and lap buttons
         this.startBtn.disabled = true;
         this.stopBtn.disabled = false;
         this.resetBtn.disabled = false;
@@ -84,7 +82,7 @@ class Stopwatch {
     }
 
     tick() {
-        this.milliseconds += 10; // Increment by 10ms (our interval)
+        this.milliseconds += 10;
 
         if (this.milliseconds >= 1000) {
             this.milliseconds = 0;
@@ -171,11 +169,9 @@ class Stopwatch {
     }
 }
 
-// Initialize stopwatch when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
     const stopwatch = new Stopwatch();
 
-    // Set initial button states
     stopwatch.stopBtn.disabled = true;
     stopwatch.resetBtn.disabled = true;
 });
